@@ -12,8 +12,11 @@ if not os.path.exists(video_path):
     print(f"Error: {video_path} not found in {os.getcwd()}")
     exit()
 
-# Try opening with the MSMF backend for better .mov support on Windows
-video_cap = cv2.VideoCapture(video_path, cv2.CAP_MSMF)
+# On Windows, the MSMF backend gives better .mov support; elsewhere use the default
+if os.name == "nt":
+    video_cap = cv2.VideoCapture(video_path, cv2.CAP_MSMF)
+else:
+    video_cap = cv2.VideoCapture(video_path)
 cap = cv2.VideoCapture(0)
 
 video_window_name = "GET BACK TO WORK"
